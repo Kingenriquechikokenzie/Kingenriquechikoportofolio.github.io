@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>King chiko</title>
+    <style>
+      :root {
+        --bg: #fafaf7;
+        --card: #fff;
+        --tx: #1b1b22;
+        --mut: #6a6a78;
+        --ac: #5b5bf0;
+        --bd: #e6e6ee;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0d0e14;
+          --card: #161722;
+          --tx: #ececf6;
+          --mut: #9a9ab0;
+          --ac: #8c8cff;
+          --bd: #262838;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0d0e14;
+        --card: #161722;
+        --tx: #ececf6;
+        --mut: #9a9ab0;
+        --ac: #8c8cff;
+        --bd: #262838;
+      }
+      :root {
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 70px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--tx);
+        font:
+          16px/1.65 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      nav {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 20px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--bd);
+      }
+      nav a {
+        color: var(--mut);
+        text-decoration: none;
+        margin-left: 16px;
+        font-size: 14px;
+      }
+      nav b {
+        font-size: 16px;
+      }
+      button#t {
+        background: none;
+        border: 1px solid var(--bd);
+        color: var(--tx);
+        border-radius: 20px;
+        padding: 4px 10px;
+        margin-left: 14px;
+        cursor: pointer;
+      }
+      section {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 56px 20px;
+      }
+      .hero {
+        padding-top: 80px;
+      }
+      .hero h1 {
+        font-size: clamp(34px, 8vw, 56px);
+        line-height: 1.1;
+        margin: 0 0 12px;
+      }
+      .hero h1 span {
+        color: var(--ac);
+      }
+      .role {
+        font-size: 20px;
+        color: var(--mut);
+        min-height: 1.6em;
+      }
+      .btn {
+        display: inline-block;
+        margin-top: 22px;
+        padding: 12px 24px;
+        border-radius: 30px;
+        background: var(--ac);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      h2 {
+        font-size: 26px;
+        margin: 0 0 20px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .tags span {
+        padding: 6px 14px;
+        border: 1px solid var(--bd);
+        background: var(--card);
+        border-radius: 20px;
+        font-size: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-radius: 16px;
+        padding: 20px;
+        transition: transform 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+      }
+      .card p {
+        color: var(--mut);
+        margin: 6px 0 0;
+        font-size: 14px;
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: 0.6s;
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      footer {
+        text-align: center;
+        color: var(--mut);
+        font-size: 13px;
+        padding: 30px 20px;
+      }
+      .cur {
+        border-right: 2px solid var(--ac);
+        margin-left: 2px;
+        animation: b 1s steps(2) infinite;
+      }
+      @keyframes b {
+        50% {
+          border-color: transparent;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <b>KG.</b>
+      <div>
+        <a href="#tentang">Tentang</a><a href="#proyek">Lingkungan ku</a
+        ><a href="#kontak">Kontak</a
+        ><button id="t" aria-label="Ganti tema">◐</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <p style="color: var(--mut); margin: 0 0 8px">Halo, aku</p>
+      <h1><span>King chiko</span></h1>
+      <div class="role"><span id="ty"></span><span class="cur"></span></div>
+      <a class="btn" href="#kontak">Hubungi aku</a>
+    </section>
+
+    <section id="tentang" class="rv">
+      <h2>Tentang</h2>
+      <p>
+        Aku seorang pelajar yang suka belajar hal baru, terutama teknologi dan
+        desain. Aku senang membuat sesuatu dari nol dan terus mencoba
+        memperbaikinya. Ganti teks ini dengan ceritamu sendiri.
+      </p>
+      <div class="tags">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span
+        ><span>Python</span><span>Desain</span>
+      </div>
+    </section>
+
+    <section id="proyek" class="rv">
+      <h2>Lingkungan ku</h2>
+      <div class="grid">
+        <div class="card">
+          <b>Sekolah</b>
+          <p>Tempat untuk mencari ilmu.</p>
+        </div>
+        <div class="card">
+          <b>Rumah</b>
+          <p>Tempat untuk berteduh.</p>
+        </div>
+        <div class="card">
+          <b>Kampung halaman</b>
+          <p>Tempat lahir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="rv">
+      <h2>Kontak</h2>
+      <p>
+        Mau kerja sama atau sekadar ngobrol? Kirim pesan ke
+        <b>Kingchiko175@gmail.com</b> atau Instagram <b>@Kingchiko</b
+        ><b>nomor hape: 0852-6153-8078</b>
+      </p>
+    </section>
+    <footer>© 2026 King chiko</footer>
+
+    <script>
+      const roles = ["Pelajar", "Pembuat website", "Pecinta kode"];
+      let r = 0,
+        c = 0,
+        del = false;
+      const ty = document.getElementById("ty");
+      (function tick() {
+        const w = roles[r];
+        c += del ? -1 : 1;
+        ty.textContent = w.slice(0, c);
+        let d = del ? 50 : 100;
+        if (!del && c === w.length) {
+          del = true;
+          d = 1200;
+        } else if (del && c === 0) {
+          del = false;
+          r = (r + 1) % roles.length;
+          d = 300;
+        }
+        setTimeout(tick, d);
+      })();
+      const io = new IntersectionObserver(
+        (e) =>
+          e.forEach((x) => x.isIntersecting && x.target.classList.add("in")),
+        { threshold: 0.15 },
+      );
+      document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+      document.getElementById("t").onclick = () => {
+        const h = document.documentElement;
+        const dark = h.dataset.theme
+          ? h.dataset.theme === "dark"
+          : matchMedia("(prefers-color-scheme:dark)").matches;
+        h.dataset.theme = dark ? "light" : "dark";
+      };
+    </script>
+  </body>
+</html>
+-
